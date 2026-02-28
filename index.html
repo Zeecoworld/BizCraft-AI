@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizCraft AI — Business Owner Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --cream: #ede7d9;
+    --gold: #c9a84c;
+    --gold-light: #e8cc7a;
+    --rust: #b85c38;
+    --sage: #5a7a62;
+    --muted: #7a7060;
+    --border: #d4c9b0;
+    --white: #fdfaf4;
+    --shadow: rgba(15,14,12,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--paper);
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--gold); }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .nav-tab {
+    padding: 0.4rem 1.1rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: #a09880;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .nav-tab:hover { color: var(--paper); }
+  .nav-tab.active {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4rem 2.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .hero p {
+    color: #a09880;
+    font-size: 1rem;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ── API KEY BANNER ── */
+  .api-banner {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .api-banner label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .api-input-wrap {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .api-input {
+    flex: 1;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    background: var(--white);
+    font-family: monospace;
+    color: var(--ink);
+  }
+
+  .api-input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+
+  .btn-save {
+    padding: 0.5rem 1rem;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .btn-save:hover { background: var(--gold-light); }
+
+  .api-status {
+    font-size: 0.78rem;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+  }
+
+  /* ── TOOL PANEL ── */
+  .tool-panel { display: none; }
+  .tool-panel.active { display: block; }
+
+  .tool-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tool-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .tool-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+
+  .tool-header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 300;
+  }
+
+  /* ── FORM ── */
+  .form-grid {
+    display: grid;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 0.35rem; }
+
+  .field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+  }
+
+  .field input, .field textarea, .field select {
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 0.9rem;
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+
+  .field textarea { min-height: 100px; }
+
+  /* ── BUTTONS ── */
+  .btn-generate {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-generate:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+
+  .btn-generate:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    background: var(--sage);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-download:hover { background: #496b51; }
+
+  /* ── OUTPUT ── */
+  .output-wrap {
+    margin-top: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--white);
+    display: none;
+  }
+
+  .output-wrap.visible { display: block; }
+
+  .output-toolbar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .output-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .output-body {
+    padding: 2rem;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--ink);
+    white-space: pre-wrap;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 200px;
+  }
+
+  .output-body.formatted h1, .output-body.formatted h2, .output-body.formatted h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    margin: 1.2em 0 0.4em;
+    letter-spacing: -0.01em;
+  }
+
+  .output-body.formatted h1 { font-size: 1.6rem; border-bottom: 2px solid var(--gold); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+  .output-body.formatted h2 { font-size: 1.2rem; color: var(--rust); }
+  .output-body.formatted h3 { font-size: 1rem; }
+  .output-body.formatted p { margin-bottom: 0.8em; }
+  .output-body.formatted ul, .output-body.formatted ol { padding-left: 1.4em; margin-bottom: 0.8em; }
+  .output-body.formatted li { margin-bottom: 0.3em; }
+  .output-body.formatted strong { font-weight: 600; }
+  .output-body.formatted hr { border: none; border-top: 1px solid var(--border); margin: 1.5em 0; }
+  .output-body.formatted table { width: 100%; border-collapse: collapse; margin-bottom: 1em; }
+  .output-body.formatted th { background: var(--cream); padding: 0.5rem 0.8rem; text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid var(--border); }
+  .output-body.formatted td { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--border); }
+
+  /* ── LOADING ── */
+  .loader {
+    display: none;
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .loader.visible { display: block; }
+
+  .spinner {
+    display: inline-block;
+    width: 28px; height: 28px;
+    border: 3px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 0.8rem;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── STREAMING ── */
+  .stream-cursor::after {
+    content: '▌';
+    animation: blink 0.8s step-end infinite;
+    color: var(--gold);
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── ERROR ── */
+  .error-msg {
+    background: #fff0ed;
+    border: 1px solid #e8b4a8;
+    border-radius: 5px;
+    padding: 0.8rem 1rem;
+    color: var(--rust);
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    display: none;
+  }
+
+  .error-msg.visible { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  /* ── TIPS ── */
+  .tips {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 0.9rem 1.2rem;
+    border-radius: 0 5px 5px 0;
+    margin-bottom: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .tips strong { color: var(--ink); }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.5rem 0 1rem;
+  }
+
+  .section-divider span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Biz<span>Craft</span> AI</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTool('proposal')">📄 Proposal Generator</button>
+    <button class="nav-tab" onclick="switchTool('research')">🔍 Competitor Research</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">AI-Powered Business Toolkit</div>
+    <h1>Work smarter,<br><em>not harder.</em></h1>
+    <p>Generate professional proposals and competitor research reports in seconds — no writing skills or marketing degree required.</p>
+  </div>
+</div>
+
+<!-- API KEY BANNER -->
+<div class="api-banner">
+  <label>Anthropic API Key</label>
+  <div class="api-input-wrap">
+    <input class="api-input" type="password" id="apiKey" placeholder="sk-ant-..." />
+    <button class="btn-save" onclick="saveKey()">Save Key</button>
+  </div>
+  <span class="api-status" id="keyStatus"></span>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ── TOOL 1: PROPOSAL GENERATOR ── -->
+  <div class="tool-panel active" id="panel-proposal">
+    <div class="tool-header">
+      <div class="tool-label">Tool 01</div>
+      <h2>Proposal & Contract Generator</h2>
+      <p>Fill in your client details and project scope — get a polished, ready-to-send business proposal instantly.</p>
+    </div>
+
+    <div class="tips">
+      <strong>💡 Tip:</strong> The more detail you add about deliverables and scope, the more tailored and professional your proposal will be.
+    </div>
+
+    <div class="form-grid">
+      <div class="section-divider"><span>Your Business</span></div>
+      <div class="form-row">
+        <div class="field">
+          <label>Your Business Name</label>
+          <input type="text" id="p-biz" placeholder="e.g. Nova Design Studio" />
+        </div>
+        <div class="field">
+          <label>Your Industry / Service Type</label>
+          <input type="text" id="p-industry" placeholder="e.g. Web Design, Consulting, Marketing" />
+        </div>
+      </div>
+
+      <div class="section-divider"><span>Client Details</span></div>
+      <div class="form-row">
+        <div class="field">
+          <label>Client Name / Company</label>
+          <input type="text" id="p-client" placeholder="e.g. ABC Retail Ltd" />
+        </div>
+        <div class="field">
+          <label>Project Title</label>
+          <input type="text" id="p-project" placeholder="e.g. E-commerce Website Redesign" />
+        </div>
+      </div>
+
+      <div class="section-divider"><span>Project Scope</span></div>
+      <div class="field">
+        <label>Describe what you'll deliver (deliverables)</label>
+        <textarea id="p-deliverables" placeholder="e.g. 5-page website, mobile responsive, SEO setup, 2 rounds of revisions, launch support..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Estimated Timeline</label>
+          <input type="text" id="p-timeline" placeholder="e.g. 4 weeks, 3 months" />
+        </div>
+        <div class="field">
+          <label>Project Budget / Price</label>
+          <input type="text" id="p-price" placeholder="e.g. $3,500 or To be discussed" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Payment Terms (optional)</label>
+        <input type="text" id="p-payment" placeholder="e.g. 50% upfront, 50% on completion" />
+      </div>
+
+      <div class="field">
+        <label>Tone of Proposal</label>
+        <select id="p-tone">
+          <option value="professional and confident">Professional & Confident</option>
+          <option value="warm and collaborative">Warm & Collaborative</option>
+          <option value="formal and corporate">Formal & Corporate</option>
+          <option value="friendly and creative">Friendly & Creative</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-generate" onclick="generateProposal()">
+      <span>✦</span> Generate Proposal
+    </button>
+
+    <div class="error-msg" id="proposal-error"></div>
+
+    <div class="output-wrap" id="proposal-output">
+      <div class="output-toolbar">
+        <span class="output-title">📄 Your Proposal</span>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn-download" onclick="copyOutput('proposal-body')">📋 Copy</button>
+          <button class="btn-download" onclick="downloadTxt('proposal-body', 'proposal')">⬇ Download .txt</button>
+        </div>
+      </div>
+      <div class="loader" id="proposal-loader"><div class="spinner"></div><div>Crafting your proposal…</div></div>
+      <div class="output-body formatted" id="proposal-body"></div>
+    </div>
+  </div>
+
+  <!-- ── TOOL 2: COMPETITOR RESEARCH ── -->
+  <div class="tool-panel" id="panel-research">
+    <div class="tool-header">
+      <div class="tool-label">Tool 02</div>
+      <h2>Competitor Research Report</h2>
+      <p>Enter your niche or industry and get a structured competitive analysis to inform your strategy.</p>
+    </div>
+
+    <div class="tips">
+      <strong>💡 Tip:</strong> Be specific about your niche and geography for more relevant insights. Mention 2–3 known competitors if you have them.
+    </div>
+
+    <div class="form-grid">
+      <div class="section-divider"><span>Your Business Context</span></div>
+      <div class="form-row">
+        <div class="field">
+          <label>Your Business / Product</label>
+          <input type="text" id="r-biz" placeholder="e.g. Online fitness coaching for women 30-50" />
+        </div>
+        <div class="field">
+          <label>Target Market / Location</label>
+          <input type="text" id="r-market" placeholder="e.g. Nigeria, Southeast Asia, USA" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Known Competitors (optional — list 2–5)</label>
+        <textarea id="r-competitors" placeholder="e.g. FitWithMary, BodyCoach App, Noom…" style="min-height:70px;"></textarea>
+      </div>
+
+      <div class="section-divider"><span>Research Focus</span></div>
+      <div class="field">
+        <label>What do you most want to understand?</label>
+        <select id="r-focus">
+          <option value="pricing strategies and positioning">Pricing Strategies & Positioning</option>
+          <option value="marketing and content strategies">Marketing & Content Strategies</option>
+          <option value="product features and offerings">Product Features & Offerings</option>
+          <option value="strengths, weaknesses, opportunities and threats (SWOT)">Full SWOT Analysis</option>
+          <option value="customer reviews and sentiment">Customer Reviews & Sentiment</option>
+          <option value="all of the above — a comprehensive overview">Full Comprehensive Overview</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Any specific question you want answered?</label>
+        <textarea id="r-question" placeholder="e.g. How are competitors acquiring customers? What pricing tiers do they use? What do customers complain about most?" style="min-height:70px;"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Output Format</label>
+        <select id="r-format">
+          <option value="a detailed narrative report with sections">Detailed Narrative Report</option>
+          <option value="a structured table comparison">Comparison Table</option>
+          <option value="bullet point executive summary">Executive Summary (Bullet Points)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-generate" onclick="generateResearch()">
+      <span>✦</span> Generate Research Report
+    </button>
+
+    <div class="error-msg" id="research-error"></div>
+
+    <div class="output-wrap" id="research-output">
+      <div class="output-toolbar">
+        <span class="output-title">🔍 Competitor Research Report</span>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn-download" onclick="copyOutput('research-body')">📋 Copy</button>
+          <button class="btn-download" onclick="downloadTxt('research-body', 'competitor-research')">⬇ Download .txt</button>
+        </div>
+      </div>
+      <div class="loader" id="research-loader"><div class="spinner"></div><div>Analysing the competitive landscape…</div></div>
+      <div class="output-body formatted" id="research-body"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  BizCraft AI &mdash; Powered by Zeecomedia &middot; Your API key stays in your browser and is never stored on any server.
+</footer>
+
+<script>
+  // ── STATE ──
+  let apiKey = '';
+
+  function saveKey() {
+    apiKey = document.getElementById('apiKey').value.trim();
+    const status = document.getElementById('keyStatus');
+    if (apiKey.startsWith('sk-ant-')) {
+      status.textContent = '✓ Key saved';
+      status.style.color = 'var(--sage)';
+    } else {
+      status.textContent = '⚠ Key looks incorrect — should start with sk-ant-';
+      status.style.color = 'var(--rust)';
+    }
+  }
+
+  function switchTool(tool) {
+    document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + tool).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ── API CALL ──
+  async function callClaude(prompt, bodyId, loaderId, outputWrapId, errorId) {
+    if (!apiKey) {
+      showError(errorId, 'Please enter and save your Anthropic API key above.');
+      return;
+    }
+
+    const outputWrap = document.getElementById(outputWrapId);
+    const loader = document.getElementById(loaderId);
+    const body = document.getElementById(bodyId);
+    const errorEl = document.getElementById(errorId);
+
+    outputWrap.classList.add('visible');
+    loader.classList.add('visible');
+    body.innerHTML = '';
+    errorEl.classList.remove('visible');
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 2000,
+          stream: true,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.error?.message || 'API error ' + response.status);
+      }
+
+      loader.classList.remove('visible');
+      body.classList.add('stream-cursor');
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let fullText = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n');
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            const data = line.slice(6).trim();
+            if (data === '[DONE]') continue;
+            try {
+              const parsed = JSON.parse(data);
+              if (parsed.type === 'content_block_delta' && parsed.delta?.text) {
+                fullText += parsed.delta.text;
+                body.innerHTML = markdownToHtml(fullText);
+                body.scrollIntoView({ block: 'end', behavior: 'smooth' });
+              }
+            } catch (_) {}
+          }
+        }
+      }
+
+      body.classList.remove('stream-cursor');
+      body.innerHTML = markdownToHtml(fullText);
+
+    } catch (err) {
+      loader.classList.remove('visible');
+      showError(errorId, err.message);
+    }
+  }
+
+  // ── MARKDOWN → HTML ──
+  function markdownToHtml(md) {
+    return md
+      .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+      .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+      .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/^---$/gm, '<hr>')
+      .replace(/^\- (.+)$/gm, '<li>$1</li>')
+      .replace(/(<li>.*<\/li>\n?)+/g, m => '<ul>' + m + '</ul>')
+      .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/^(?!<[hul]|<li|<hr)(.+)$/gm, '<p>$1</p>')
+      .replace(/<p><\/p>/g, '');
+  }
+
+  // ── GENERATE PROPOSAL ──
+  async function generateProposal() {
+    const biz = document.getElementById('p-biz').value.trim() || '[Your Business]';
+    const industry = document.getElementById('p-industry').value.trim() || '[Service Type]';
+    const client = document.getElementById('p-client').value.trim() || '[Client Name]';
+    const project = document.getElementById('p-project').value.trim() || '[Project Title]';
+    const deliverables = document.getElementById('p-deliverables').value.trim() || 'To be defined';
+    const timeline = document.getElementById('p-timeline').value.trim() || 'TBD';
+    const price = document.getElementById('p-price').value.trim() || 'To be discussed';
+    const payment = document.getElementById('p-payment').value.trim() || 'To be agreed';
+    const tone = document.getElementById('p-tone').value;
+
+    const prompt = `You are a professional business proposal writer. Write a complete, polished business proposal using the details below. Use proper formatting with clear sections. The tone should be ${tone}.
+
+---
+FROM: ${biz} (${industry})
+TO: ${client}
+PROJECT: ${project}
+DELIVERABLES: ${deliverables}
+TIMELINE: ${timeline}
+INVESTMENT: ${price}
+PAYMENT TERMS: ${payment}
+---
+
+Structure the proposal with these sections:
+1. Cover / Introduction (brief, engaging opener)
+2. Understanding Your Needs (show empathy and understanding)
+3. Our Proposed Solution (what you'll do and why)
+4. Project Deliverables (clear list)
+5. Timeline & Milestones
+6. Investment & Payment Terms
+7. Why Choose Us (brief value proposition)
+8. Next Steps (clear CTA)
+
+Make it professional, compelling, and ready to send. Use markdown formatting.`;
+
+    await callClaude(prompt, 'proposal-body', 'proposal-loader', 'proposal-output', 'proposal-error');
+  }
+
+  // ── GENERATE RESEARCH ──
+  async function generateResearch() {
+    const biz = document.getElementById('r-biz').value.trim() || '[Your business]';
+    const market = document.getElementById('r-market').value.trim() || '[Your market]';
+    const competitors = document.getElementById('r-competitors').value.trim() || 'Not specified — please identify likely competitors';
+    const focus = document.getElementById('r-focus').value;
+    const question = document.getElementById('r-question').value.trim();
+    const format = document.getElementById('r-format').value;
+
+    const prompt = `You are a strategic business analyst. Create a thorough competitor research report for the following business.
+
+---
+BUSINESS/PRODUCT: ${biz}
+TARGET MARKET: ${market}
+KNOWN COMPETITORS: ${competitors}
+RESEARCH FOCUS: ${focus}
+SPECIFIC QUESTION: ${question || 'None — provide general competitive insights'}
+PREFERRED FORMAT: ${format}
+---
+
+Instructions:
+- If competitors are not named, identify 3–5 plausible competitors based on the niche and market
+- Focus the analysis on: ${focus}
+- Structure with clear headings and sections
+- Include actionable insights and strategic recommendations at the end
+- Be specific, insightful, and practical — avoid vague generalisations
+- Format as: ${format}
+- Use markdown formatting
+
+End the report with a "Key Takeaways & Recommendations" section with 3–5 actionable points the business owner can act on immediately.`;
+
+    await callClaude(prompt, 'research-body', 'research-loader', 'research-output', 'research-error');
+  }
+
+  // ── UTILITIES ──
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = '⚠ ' + msg;
+    el.classList.add('visible');
+  }
+
+  function copyOutput(id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => alert('✓ Copied to clipboard!'));
+  }
+
+  function downloadTxt(id, filename) {
+    const text = document.getElementById(id).innerText;
+    const blob = new Blob([text], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename + '-' + new Date().toISOString().slice(0,10) + '.txt';
+    a.click();
+  }
+</script>
+</body>
+</html>
