@@ -2,7 +2,6 @@
 
 > Generate professional business proposals and competitor research reports in seconds — runs entirely in your browser.
 
-![BizCraft AI Preview](https://img.shields.io/badge/Powered%20by-Claude%20AI-gold?style=for-the-badge)
 ![No Install](https://img.shields.io/badge/No%20Install-Just%20Open%20%26%20Use-brightgreen?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 
